@@ -1,0 +1,1174 @@
+/* Definimos variables globales para colores, sombras y medidas reutilizables. */
+:root {
+  /* Color de texto principal para una lectura comoda. */
+  --ink: #111827;
+  /* Color secundario para parrafos y textos de apoyo. */
+  --muted: #667085;
+  /* Color claro para fondos limpios. */
+  --paper: #fbfaf7;
+  /* Color de marca calido para llamadas a la accion. */
+  --accent: #d94f30;
+  /* Color fresco de apoyo para evitar una paleta monotona. */
+  --mint: #2e7d6f;
+  /* Color profundo para bandas oscuras. */
+  --night: #18212f;
+  /* Borde suave usado en tarjetas y campos. */
+  --line: rgba(17, 24, 39, 0.12);
+  /* Sombra general para elevar elementos importantes. */
+  --shadow: 0 24px 80px rgba(17, 24, 39, 0.14);
+  /* Radio pequeno y consistente para tarjetas. */
+  --radius: 8px;
+}
+
+/* Aplicamos box sizing predecible a todos los elementos. */
+* {
+  /* Incluye padding y borde dentro del ancho declarado. */
+  box-sizing: border-box;
+}
+
+/* Suavizamos el desplazamiento entre secciones y paginas hash. */
+html {
+  /* Activa scroll suave en navegacion interna. */
+  scroll-behavior: smooth;
+}
+
+/* Estilos base del documento. */
+body {
+  /* Quitamos margen por defecto del navegador. */
+  margin: 0;
+  /* Usamos una pila tipografica del sistema para rendimiento y buena apariencia. */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Pintamos el fondo principal. */
+  background: var(--paper);
+  /* Pintamos el texto principal. */
+  color: var(--ink);
+}
+
+/* Hacemos que enlaces hereden color salvo que se indique lo contrario. */
+a {
+  /* Quitamos subrayado por defecto para poder disenar enlaces como navegacion. */
+  text-decoration: none;
+  /* Heredamos color del contenedor. */
+  color: inherit;
+}
+
+/* Normalizamos botones, inputs y areas de texto. */
+button,
+input,
+textarea {
+  /* Heredan la tipografia del sitio. */
+  font: inherit;
+}
+
+/* Contenedor exterior de toda la app. */
+.app-shell {
+  /* Oculta desbordes horizontales causados por animaciones. */
+  overflow-x: hidden;
+  /* Define una altura minima de pantalla completa. */
+  min-height: 100vh;
+}
+
+/* Cabecera fija superior. */
+.site-header {
+  /* Mantiene el header visible al hacer scroll. */
+  position: sticky;
+  /* Lo pega al borde superior. */
+  top: 0;
+  /* Lo coloca por encima del resto del contenido. */
+  z-index: 20;
+  /* Distribuye marca, menu y botones. */
+  display: flex;
+  /* Centra verticalmente todos los elementos. */
+  align-items: center;
+  /* Separa los grupos del header. */
+  justify-content: space-between;
+  /* Anade espacio interno horizontal y vertical. */
+  padding: 16px clamp(18px, 4vw, 56px);
+  /* Usa fondo translucido con efecto cristal. */
+  background: rgba(251, 250, 247, 0.86);
+  /* Desenfoca lo que queda detras del header. */
+  backdrop-filter: blur(18px);
+  /* Dibuja una linea inferior discreta. */
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+/* Marca del negocio. */
+.brand {
+  /* Muestra simbolo y texto en fila. */
+  display: inline-flex;
+  /* Centra elementos verticalmente. */
+  align-items: center;
+  /* Separa simbolo y texto. */
+  gap: 10px;
+  /* Aplica peso visual a la marca. */
+  font-weight: 800;
+}
+
+/* Simbolo cuadrado de la marca. */
+.brand-mark {
+  /* Centra las letras dentro del cuadrado. */
+  display: grid;
+  /* Centra el contenido horizontal y verticalmente. */
+  place-items: center;
+  /* Define ancho fijo. */
+  width: 42px;
+  /* Define alto fijo. */
+  height: 42px;
+  /* Usa radio pequeno segun guia. */
+  border-radius: var(--radius);
+  /* Crea contraste con color oscuro. */
+  background: var(--night);
+  /* Hace las letras claras. */
+  color: #fff;
+}
+
+/* Navegacion de escritorio. */
+.desktop-nav {
+  /* Muestra enlaces en linea. */
+  display: flex;
+  /* Centra los enlaces. */
+  align-items: center;
+  /* Espacio entre enlaces. */
+  gap: 22px;
+  /* Tamano de texto de menu. */
+  font-size: 0.95rem;
+  /* Color secundario para no competir con CTA. */
+  color: var(--muted);
+}
+
+/* Estado hover y activo de enlaces de escritorio. */
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="page"] {
+  /* Resalta el enlace activo. */
+  color: var(--ink);
+}
+
+/* Boton de reserva del header. */
+.header-cta,
+.primary-button,
+.secondary-button {
+  /* Alinea icono y texto. */
+  display: inline-flex;
+  /* Centra verticalmente el contenido. */
+  align-items: center;
+  /* Centra horizontalmente el contenido. */
+  justify-content: center;
+  /* Separa iconos de texto. */
+  gap: 9px;
+  /* Alto minimo estable. */
+  min-height: 44px;
+  /* Padding horizontal comodo. */
+  padding: 0 18px;
+  /* Usa bordes pequenos consistentes. */
+  border-radius: var(--radius);
+  /* Peso de texto de boton. */
+  font-weight: 800;
+  /* Transiciones suaves para hover. */
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+/* Estilo principal de boton. */
+.header-cta,
+.primary-button {
+  /* Color principal de accion. */
+  background: var(--accent);
+  /* Texto blanco sobre fondo fuerte. */
+  color: #fff;
+  /* Sombra suave de boton. */
+  box-shadow: 0 14px 28px rgba(217, 79, 48, 0.25);
+  /* Elimina borde nativo en botones. */
+  border: 0;
+}
+
+/* Estilo secundario de boton. */
+.secondary-button {
+  /* Fondo blanco translucido. */
+  background: rgba(255, 255, 255, 0.88);
+  /* Color oscuro. */
+  color: var(--ink);
+  /* Borde discreto. */
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Hover compartido de botones. */
+.header-cta:hover,
+.primary-button:hover,
+.secondary-button:hover {
+  /* Eleva ligeramente el boton. */
+  transform: translateY(-2px);
+}
+
+/* Boton de menu movil oculto en escritorio. */
+.mobile-menu-button {
+  /* Oculto por defecto en pantallas grandes. */
+  display: none;
+  /* Define dimensiones tactiles. */
+  width: 44px;
+  /* Define alto tactil. */
+  height: 44px;
+  /* Centra icono. */
+  place-items: center;
+  /* Fondo blanco. */
+  background: #fff;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio consistente. */
+  border-radius: var(--radius);
+}
+
+/* Menu movil desplegado. */
+.mobile-nav {
+  /* Fija el panel bajo el header. */
+  position: fixed;
+  /* Lo coloca debajo de la cabecera. */
+  top: 75px;
+  /* Lo separa del borde izquierdo. */
+  left: 16px;
+  /* Lo separa del borde derecho. */
+  right: 16px;
+  /* Lo coloca encima del contenido. */
+  z-index: 30;
+  /* Muestra enlaces en columna. */
+  display: grid;
+  /* Espacio entre enlaces. */
+  gap: 10px;
+  /* Padding interno. */
+  padding: 14px;
+  /* Fondo claro. */
+  background: #fff;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Sombra flotante. */
+  box-shadow: var(--shadow);
+}
+
+/* Enlaces del menu movil. */
+.mobile-nav a {
+  /* Padding tactil. */
+  padding: 12px;
+  /* Radio pequeno para hover. */
+  border-radius: var(--radius);
+  /* Peso claro. */
+  font-weight: 800;
+}
+
+/* Hero principal con imagen real de restaurante. */
+.hero-section {
+  /* Altura minima para primer impacto. */
+  min-height: calc(100vh - 74px);
+  /* Usa layout grid para colocar contenido y prueba social. */
+  display: grid;
+  /* Dos columnas fluidas en escritorio. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  /* Alinea elementos al centro vertical. */
+  align-items: center;
+  /* Separa columnas. */
+  gap: clamp(28px, 5vw, 72px);
+  /* Padding responsive. */
+  padding: clamp(54px, 8vw, 110px) clamp(18px, 5vw, 72px);
+  /* Imagen de fondo con capa oscura para legibilidad. */
+  background-image: linear-gradient(90deg, rgba(24, 33, 47, 0.84), rgba(24, 33, 47, 0.32)), url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1800&q=80");
+  /* Hace que la imagen cubra todo el hero. */
+  background-size: cover;
+  /* Centra la imagen. */
+  background-position: center;
+  /* Color de texto claro dentro del hero. */
+  color: #fff;
+}
+
+/* Contenido textual del hero. */
+.hero-content {
+  /* Limita ancho para que el titular sea legible. */
+  max-width: 760px;
+}
+
+/* Etiquetas pequenas de seccion. */
+.eyebrow {
+  /* Muestra texto e icono en fila. */
+  display: inline-flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Separa icono y texto. */
+  gap: 8px;
+  /* Color de marca. */
+  color: var(--accent);
+  /* Peso fuerte. */
+  font-weight: 900;
+  /* Mayusculas visuales. */
+  text-transform: uppercase;
+  /* Tamano pequeno. */
+  font-size: 0.78rem;
+  /* Espaciado positivo y legible. */
+  letter-spacing: 0.08em;
+}
+
+/* Etiqueta dentro de hero oscuro. */
+.hero-section .eyebrow {
+  /* Usa tono claro sobre imagen oscura. */
+  color: #ffe4d9;
+}
+
+/* Titular principal del hero. */
+.hero-section h1 {
+  /* Resetea margen superior. */
+  margin: 16px 0 18px;
+  /* Tamano grande con limites responsive. */
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  /* Altura de linea compacta. */
+  line-height: 0.94;
+  /* Peso contundente. */
+  font-weight: 950;
+}
+
+/* Texto de apoyo del hero. */
+.hero-copy {
+  /* Limita ancho para lectura. */
+  max-width: 640px;
+  /* Tamano comodo. */
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  /* Altura de linea amplia. */
+  line-height: 1.7;
+  /* Color blanco suavizado. */
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* Contenedor de botones del hero. */
+.hero-actions {
+  /* Muestra botones en fila. */
+  display: flex;
+  /* Permite salto en moviles. */
+  flex-wrap: wrap;
+  /* Espacio entre botones. */
+  gap: 14px;
+  /* Separacion respecto al parrafo. */
+  margin-top: 30px;
+}
+
+/* Panel de prueba social del hero. */
+.hero-proof {
+  /* Crea una caja transludica. */
+  background: rgba(255, 255, 255, 0.14);
+  /* Aplica desenfoque tipo glass. */
+  backdrop-filter: blur(18px);
+  /* Borde claro. */
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  /* Radio consistente. */
+  border-radius: var(--radius);
+  /* Padding interno. */
+  padding: 24px;
+  /* Grid de estadisticas. */
+  display: grid;
+  /* Espacio entre stats. */
+  gap: 16px;
+  /* Sombra flotante. */
+  box-shadow: var(--shadow);
+}
+
+/* Bloque de estadistica. */
+.stat {
+  /* Fondo claro sutil. */
+  background: rgba(255, 255, 255, 0.14);
+  /* Borde interno. */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Padding interno. */
+  padding: 18px;
+}
+
+/* Valor de estadistica. */
+.stat strong {
+  /* Muestra valor en linea propia. */
+  display: block;
+  /* Tamano grande. */
+  font-size: 2rem;
+}
+
+/* Texto de estadistica. */
+.stat span {
+  /* Color suavizado. */
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Seccion generica. */
+.section {
+  /* Padding vertical y horizontal responsive. */
+  padding: clamp(64px, 9vw, 116px) clamp(18px, 5vw, 72px);
+}
+
+/* Seccion dividida en dos columnas. */
+.split-section,
+.two-column,
+.contact-layout {
+  /* Usa grid responsive. */
+  display: grid;
+  /* Dos columnas que se adaptan. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Espacio entre columnas. */
+  gap: clamp(26px, 5vw, 68px);
+  /* Alinea al centro vertical. */
+  align-items: center;
+}
+
+/* Bloque textual de secciones. */
+.section-copy h2,
+.section-heading h2,
+.final-cta h2,
+.inner-hero h1 {
+  /* Margen controlado. */
+  margin: 0;
+  /* Tamano destacado sin depender de vw puro. */
+  font-size: clamp(2.1rem, 5vw, 4.8rem);
+  /* Altura de linea compacta. */
+  line-height: 1.02;
+}
+
+/* Parrafos de bloques principales. */
+.section-copy p,
+.text-panel p,
+.final-cta p {
+  /* Color secundario. */
+  color: var(--muted);
+  /* Altura de linea legible. */
+  line-height: 1.8;
+  /* Tamano comodo. */
+  font-size: 1.05rem;
+}
+
+/* Grid de beneficios. */
+.feature-grid {
+  /* Grid adaptable. */
+  display: grid;
+  /* Dos columnas minimas. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Espacio entre tarjetas. */
+  gap: 16px;
+}
+
+/* Tarjetas compartidas de beneficios. */
+.feature-card,
+.service-card,
+.mini-service,
+.text-panel,
+.values-panel,
+.calendar-card {
+  /* Fondo blanco para destacar sobre paper. */
+  background: #fff;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Sombra suave. */
+  box-shadow: 0 18px 50px rgba(17, 24, 39, 0.08);
+}
+
+/* Tarjeta de beneficio. */
+.feature-card {
+  /* Padding interno. */
+  padding: 24px;
+  /* Anima transform en hover. */
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+/* Hover de beneficio. */
+.feature-card:hover {
+  /* Sube la tarjeta ligeramente. */
+  transform: translateY(-5px);
+  /* Marca el borde con color de apoyo. */
+  border-color: rgba(46, 125, 111, 0.35);
+}
+
+/* Iconos dentro de tarjetas. */
+.feature-card svg,
+.service-card svg {
+  /* Color de apoyo para iconografia. */
+  color: var(--mint);
+}
+
+/* Titulos de tarjetas. */
+.feature-card h3,
+.service-card h3,
+.mini-service h3,
+.step h3,
+.value-row h3 {
+  /* Margen compacto. */
+  margin: 14px 0 8px;
+}
+
+/* Texto de tarjetas. */
+.feature-card p,
+.service-card p,
+.mini-service p,
+.step p,
+.value-row p {
+  /* Color secundario. */
+  color: var(--muted);
+  /* Altura de linea comoda. */
+  line-height: 1.65;
+}
+
+/* Seccion de servicios preview. */
+.services-preview {
+  /* Fondo claro ligeramente distinto. */
+  background: #f1f5f2;
+}
+
+/* Cabecera de seccion con enlace. */
+.section-heading {
+  /* Flex para alinear titulo y enlace. */
+  display: flex;
+  /* Permite salto en moviles. */
+  flex-wrap: wrap;
+  /* Separa titulo y enlace. */
+  justify-content: space-between;
+  /* Alinea al final. */
+  align-items: end;
+  /* Espacio entre elementos. */
+  gap: 18px;
+  /* Margen inferior. */
+  margin-bottom: 30px;
+}
+
+/* Enlace de cabecera. */
+.section-heading a {
+  /* Muestra icono y texto juntos. */
+  display: inline-flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Espacio entre texto e icono. */
+  gap: 6px;
+  /* Peso fuerte. */
+  font-weight: 900;
+  /* Color de accion. */
+  color: var(--accent);
+}
+
+/* Grid pequeno de servicios. */
+.mini-service-grid {
+  /* Grid responsive. */
+  display: grid;
+  /* Tres columnas si hay espacio. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Separacion entre tarjetas. */
+  gap: 18px;
+}
+
+/* Tarjeta mini de servicio. */
+.mini-service {
+  /* Padding interno. */
+  padding: 24px;
+}
+
+/* Hero de paginas internas. */
+.inner-hero {
+  /* Padding superior generoso. */
+  padding: clamp(70px, 10vw, 130px) clamp(18px, 5vw, 72px) clamp(34px, 6vw, 70px);
+  /* Fondo con banda sobria y distinta. */
+  background: linear-gradient(135deg, #fff, #eef5f1);
+}
+
+/* Titulo de pagina interna. */
+.inner-hero h1 {
+  /* Maximo ancho para lectura. */
+  max-width: 980px;
+}
+
+/* Panel de texto de about. */
+.text-panel,
+.values-panel {
+  /* Padding amplio. */
+  padding: clamp(24px, 4vw, 42px);
+}
+
+/* Fila de valor. */
+.value-row {
+  /* Muestra check y texto en fila. */
+  display: flex;
+  /* Separa check de texto. */
+  gap: 14px;
+  /* Padding vertical. */
+  padding: 16px 0;
+  /* Borde separador. */
+  border-bottom: 1px solid var(--line);
+}
+
+/* Ultimo valor sin borde inferior. */
+.value-row:last-child {
+  /* Elimina borde final. */
+  border-bottom: 0;
+}
+
+/* Check de valores. */
+.value-row > svg {
+  /* Evita que el icono se deforme. */
+  flex: 0 0 auto;
+  /* Color de marca. */
+  color: var(--accent);
+}
+
+/* Grid de proyectos. */
+.project-grid {
+  /* Grid responsive con columnas flexibles. */
+  display: grid;
+  /* Tres columnas en escritorio. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Espacio entre proyectos. */
+  gap: 18px;
+}
+
+/* Tarjeta de proyecto. */
+.project-card {
+  /* Posicion relativa para colocar numero. */
+  position: relative;
+  /* Altura estable para todas las tarjetas. */
+  min-height: 440px;
+  /* Fondo cubriendo la tarjeta. */
+  background-size: cover;
+  /* Centro visual de imagen. */
+  background-position: center;
+  /* Radio consistente. */
+  border-radius: var(--radius);
+  /* Oculta desbordes de fondo. */
+  overflow: hidden;
+  /* Color de texto claro. */
+  color: #fff;
+  /* Padding interno. */
+  padding: 28px;
+  /* Flex para llevar texto al fondo. */
+  display: flex;
+  /* Organiza contenido verticalmente. */
+  flex-direction: column;
+  /* Alinea contenido hacia abajo. */
+  justify-content: flex-end;
+  /* Sombra exterior. */
+  box-shadow: var(--shadow);
+  /* Transicion de hover. */
+  transition: transform 220ms ease;
+}
+
+/* Hover de proyecto. */
+.project-card:hover {
+  /* Hace zoom de tarjeta de forma sutil. */
+  transform: translateY(-7px) scale(1.01);
+}
+
+/* Etiqueta de proyecto. */
+.project-card span {
+  /* Tamano pequeno. */
+  font-size: 0.8rem;
+  /* Peso fuerte. */
+  font-weight: 900;
+  /* Color suave. */
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Titulo de proyecto. */
+.project-card h3 {
+  /* Margen controlado. */
+  margin: 8px 0;
+  /* Tamano destacado. */
+  font-size: 2rem;
+}
+
+/* Numero decorativo del proyecto. */
+.project-card strong {
+  /* Posicion absoluta dentro de tarjeta. */
+  position: absolute;
+  /* Arriba. */
+  top: 22px;
+  /* Derecha. */
+  right: 24px;
+  /* Opacidad decorativa. */
+  opacity: 0.55;
+}
+
+/* Grid de servicios completo. */
+.service-grid {
+  /* Grid responsive. */
+  display: grid;
+  /* Cuatro columnas si hay espacio. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Espacio entre tarjetas. */
+  gap: 18px;
+}
+
+/* Tarjeta completa de servicio. */
+.service-card {
+  /* Padding interno. */
+  padding: 26px;
+  /* Transicion para hover. */
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+/* Hover de servicio. */
+.service-card:hover {
+  /* Sube tarjeta. */
+  transform: translateY(-6px);
+  /* Refuerza sombra. */
+  box-shadow: var(--shadow);
+}
+
+/* Precio de servicio. */
+.service-card strong {
+  /* Muestra precio en linea propia. */
+  display: block;
+  /* Color de marca. */
+  color: var(--accent);
+  /* Margen inferior. */
+  margin-bottom: 10px;
+}
+
+/* Lista de servicios. */
+.service-card ul {
+  /* Quita bullets nativos. */
+  list-style: none;
+  /* Quita padding nativo. */
+  padding: 0;
+  /* Margen inferior nulo. */
+  margin-bottom: 0;
+}
+
+/* Item de servicio. */
+.service-card li {
+  /* Muestra check y texto. */
+  display: flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Separa check. */
+  gap: 8px;
+  /* Margen entre items. */
+  margin-top: 10px;
+  /* Color de texto. */
+  color: var(--ink);
+}
+
+/* Banda de proceso. */
+.process-band {
+  /* Fondo oscuro. */
+  background: var(--night);
+  /* Texto claro. */
+  color: #fff;
+}
+
+/* Titulo de proceso. */
+.process-band h2 {
+  /* Margen superior nulo. */
+  margin-top: 0;
+  /* Tamano destacado. */
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+/* Grid de pasos. */
+.process-steps {
+  /* Grid responsive. */
+  display: grid;
+  /* Cuatro columnas en escritorio. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Espacio entre pasos. */
+  gap: 16px;
+}
+
+/* Tarjeta de paso. */
+.step {
+  /* Borde claro sobre fondo oscuro. */
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Padding interno. */
+  padding: 22px;
+  /* Fondo translucido. */
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Numero de paso. */
+.step span {
+  /* Color de marca claro. */
+  color: #ffd4c7;
+  /* Peso fuerte. */
+  font-weight: 900;
+}
+
+/* Texto de paso en fondo oscuro. */
+.step p {
+  /* Color claro suavizado. */
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Formulario de contacto. */
+.contact-form {
+  /* Grid vertical. */
+  display: grid;
+  /* Espacio entre campos. */
+  gap: 16px;
+  /* Fondo blanco. */
+  background: #fff;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Padding amplio. */
+  padding: clamp(22px, 4vw, 36px);
+  /* Sombra suave. */
+  box-shadow: var(--shadow);
+}
+
+/* Etiquetas de formulario. */
+.contact-form label {
+  /* Muestra etiqueta y campo en columna. */
+  display: grid;
+  /* Espacio entre texto y campo. */
+  gap: 8px;
+  /* Peso de etiqueta. */
+  font-weight: 800;
+}
+
+/* Campos de formulario. */
+.contact-form input,
+.contact-form textarea {
+  /* Ancho completo. */
+  width: 100%;
+  /* Padding interno. */
+  padding: 13px 14px;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Fondo ligeramente calido. */
+  background: #fffdf9;
+  /* Color de texto. */
+  color: var(--ink);
+}
+
+/* Estado focus de campos. */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  /* Quita outline nativo. */
+  outline: none;
+  /* Pinta borde de apoyo. */
+  border-color: var(--mint);
+  /* Anade halo accesible. */
+  box-shadow: 0 0 0 4px rgba(46, 125, 111, 0.12);
+}
+
+/* Panel de reserva. */
+.booking-panel {
+  /* Grid vertical. */
+  display: grid;
+  /* Separacion entre datos y calendario. */
+  gap: 14px;
+}
+
+/* Linea de contacto. */
+.contact-line {
+  /* Muestra icono y texto en fila. */
+  display: flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Separa icono de texto. */
+  gap: 14px;
+  /* Fondo blanco. */
+  background: #fff;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Padding interno. */
+  padding: 18px;
+}
+
+/* Icono de contacto. */
+.contact-line svg {
+  /* Color de marca. */
+  color: var(--accent);
+}
+
+/* Etiqueta de contacto. */
+.contact-line span {
+  /* Muestra etiqueta en linea propia. */
+  display: block;
+  /* Color secundario. */
+  color: var(--muted);
+  /* Tamano pequeno. */
+  font-size: 0.9rem;
+}
+
+/* Calendario. */
+.calendar-card {
+  /* Padding interno. */
+  padding: 22px;
+}
+
+/* Cabecera del calendario. */
+.calendar-head {
+  /* Muestra controles en fila. */
+  display: flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Separa extremos. */
+  justify-content: space-between;
+  /* Margen inferior. */
+  margin-bottom: 16px;
+}
+
+/* Botones del calendario. */
+.calendar-head button,
+.calendar-days button,
+.slot-grid button {
+  /* Centra contenido. */
+  display: inline-flex;
+  /* Centra verticalmente. */
+  align-items: center;
+  /* Centra horizontalmente. */
+  justify-content: center;
+  /* Espacio entre icono y texto. */
+  gap: 6px;
+  /* Borde suave. */
+  border: 1px solid var(--line);
+  /* Fondo blanco. */
+  background: #fff;
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Cursor de accion. */
+  cursor: pointer;
+}
+
+/* Grid de dias. */
+.calendar-days {
+  /* Grid de dias. */
+  display: grid;
+  /* Cuatro columnas estables. */
+  grid-template-columns: repeat(4, 1fr);
+  /* Espacio entre dias. */
+  gap: 8px;
+  /* Margen inferior. */
+  margin-bottom: 14px;
+}
+
+/* Botones de dia. */
+.calendar-days button {
+  /* Alto estable. */
+  height: 46px;
+  /* Peso fuerte. */
+  font-weight: 900;
+}
+
+/* Grid de horas. */
+.slot-grid {
+  /* Grid adaptable. */
+  display: grid;
+  /* Dos columnas. */
+  grid-template-columns: repeat(2, 1fr);
+  /* Espacio entre horas. */
+  gap: 8px;
+}
+
+/* Botones de hora. */
+.slot-grid button {
+  /* Padding interno. */
+  padding: 11px;
+  /* Peso medio. */
+  font-weight: 800;
+}
+
+/* Estado seleccionado en calendario. */
+.calendar-days button.selected,
+.slot-grid button.selected {
+  /* Fondo oscuro para seleccion. */
+  background: var(--night);
+  /* Texto blanco. */
+  color: #fff;
+  /* Borde oscuro. */
+  border-color: var(--night);
+}
+
+/* Resumen de reserva. */
+.booking-summary {
+  /* Margen inferior nulo. */
+  margin-bottom: 0;
+  /* Color secundario. */
+  color: var(--muted);
+  /* Altura de linea. */
+  line-height: 1.6;
+}
+
+/* CTA final. */
+.final-cta {
+  /* Margen exterior responsive. */
+  margin: clamp(34px, 5vw, 72px);
+  /* Padding generoso. */
+  padding: clamp(34px, 7vw, 80px);
+  /* Fondo oscuro. */
+  background: var(--night);
+  /* Texto claro. */
+  color: #fff;
+  /* Radio pequeno. */
+  border-radius: var(--radius);
+  /* Imagen decorativa realista y capa oscura. */
+  background-image: linear-gradient(90deg, rgba(24, 33, 47, 0.92), rgba(24, 33, 47, 0.58)), url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=80");
+  /* Cubre la banda. */
+  background-size: cover;
+  /* Centra la imagen. */
+  background-position: center;
+}
+
+/* Texto del CTA final. */
+.final-cta p {
+  /* Color claro suavizado. */
+  color: rgba(255, 255, 255, 0.78);
+  /* Ancho maximo. */
+  max-width: 650px;
+}
+
+/* Variante clara del boton principal. */
+.primary-button.light {
+  /* Fondo blanco. */
+  background: #fff;
+  /* Texto oscuro. */
+  color: var(--ink);
+  /* Sombra mas neutra. */
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Footer. */
+.site-footer {
+  /* Muestra columnas. */
+  display: flex;
+  /* Permite salto en moviles. */
+  flex-wrap: wrap;
+  /* Separa bloques. */
+  justify-content: space-between;
+  /* Espacio entre bloques. */
+  gap: 18px;
+  /* Padding amplio. */
+  padding: 34px clamp(18px, 5vw, 72px);
+  /* Borde superior. */
+  border-top: 1px solid var(--line);
+  /* Color de texto secundario. */
+  color: var(--muted);
+}
+
+/* Nombre del footer. */
+.site-footer strong {
+  /* Color principal. */
+  color: var(--ink);
+}
+
+/* Datos del footer. */
+.site-footer span {
+  /* Muestra cada dato en linea propia. */
+  display: block;
+  /* Margen entre datos. */
+  margin-bottom: 6px;
+}
+
+/* Animacion de entrada para elementos. */
+.reveal {
+  /* Aplica animacion al aparecer al cargar la pagina. */
+  animation: reveal-up 780ms ease both;
+}
+
+/* Retraso pequeno para escalonar animaciones. */
+.delay-1 {
+  /* Retrasa la animacion. */
+  animation-delay: 130ms;
+}
+
+/* Keyframes de aparicion vertical. */
+@keyframes reveal-up {
+  /* Estado inicial invisible y abajo. */
+  from {
+    /* Oculta el elemento al inicio. */
+    opacity: 0;
+    /* Desplaza hacia abajo. */
+    transform: translateY(22px);
+  }
+  /* Estado final visible y en su sitio. */
+  to {
+    /* Muestra el elemento. */
+    opacity: 1;
+    /* Devuelve la posicion original. */
+    transform: translateY(0);
+  }
+}
+
+/* Adaptacion para tablets. */
+@media (max-width: 1050px) {
+  /* Ocultamos menu de escritorio en pantallas medianas. */
+  .desktop-nav,
+  .header-cta {
+    /* No mostramos estos elementos. */
+    display: none;
+  }
+  /* Mostramos boton de menu movil. */
+  .mobile-menu-button {
+    /* Grid permite centrar icono. */
+    display: grid;
+  }
+  /* Convertimos hero a una columna. */
+  .hero-section,
+  .split-section,
+  .two-column,
+  .contact-layout {
+    /* Una columna. */
+    grid-template-columns: 1fr;
+  }
+  /* Ajustamos grids amplios. */
+  .service-grid,
+  .process-steps,
+  .project-grid {
+    /* Dos columnas si cabe. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Adaptacion para moviles. */
+@media (max-width: 680px) {
+  /* Reduce padding del header. */
+  .site-header {
+    /* Padding compacto. */
+    padding: 12px 16px;
+  }
+  /* Ajusta el hero a movil. */
+  .hero-section {
+    /* Altura menos rigida. */
+    min-height: auto;
+    /* Padding movil. */
+    padding: 58px 18px;
+  }
+  /* Evita titulares desbordados. */
+  .hero-section h1 {
+    /* Tamano movil controlado. */
+    font-size: 3rem;
+  }
+  /* Todos los grids pasan a una columna. */
+  .feature-grid,
+  .mini-service-grid,
+  .service-grid,
+  .process-steps,
+  .project-grid {
+    /* Una columna. */
+    grid-template-columns: 1fr;
+  }
+  /* Proyecto mas bajo en movil. */
+  .project-card {
+    /* Altura movil. */
+    min-height: 330px;
+  }
+  /* Botones hero ocupan ancho comodo. */
+  .hero-actions a {
+    /* Ancho completo. */
+    width: 100%;
+  }
+  /* Dias siguen cabiendo en movil. */
+  .calendar-days {
+    /* Cuatro columnas pequenas. */
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* Horas en una columna para legibilidad. */
+  .slot-grid {
+    /* Una columna. */
+    grid-template-columns: 1fr;
+  }
+}
